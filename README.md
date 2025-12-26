@@ -90,3 +90,11 @@ sequenceDiagram
         Vault-->>User: Revert Transaction
     end
 ```
+
+
+## ⚠️ Assumptions & Limitations
+
+* **Centralized Admin:** The system relies on a single off-chain administrator (`admin`). If the admin's private key is compromised, the vault is vulnerable.
+* **Gas Costs:** The separation of concerns (calling a separate Authorization contract) incurs slightly higher gas costs than a monolithic design.
+* **One-Time Use:** Signature nonces (`authId`) are strictly one-time use. If a transaction fails (e.g., due to network issues) but the auth was marked as "processed," a new signature must be generated.
+* **Local Testing:** The current deployment scripts are configured for a local Hardhat network (Chain ID 1337) and would need configuration updates for mainnet deployment.
